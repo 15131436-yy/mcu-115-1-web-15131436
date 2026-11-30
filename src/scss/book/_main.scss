@@ -19,6 +19,8 @@ section {
   }
 
   main.wrapper {
+    box-sizing: border-box;
+    width: 100%;
     max-width: 90vw;
     margin: 0 auto;
     padding-left: var(--container-padding-left);
@@ -30,12 +32,28 @@ section {
       }
 
       &.home {
-        height: 100vh;
+        min-height: calc(100vh - var(--book-header-offset, 5rem));
       }
 
       &.page {
         outline: solid 1px red;
         min-height: 700px;
+
+        div {
+          &.title {
+            margin-top: 1.5rem;
+            text-align: center;
+
+            h2 {
+              margin: 0;
+              margin-bottom: 0.5rem;
+            }
+
+            strong {
+              color: var(--gray-color-500);
+            }
+          }
+        }
       }
     }
   }
